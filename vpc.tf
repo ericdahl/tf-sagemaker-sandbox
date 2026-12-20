@@ -55,7 +55,7 @@ resource "aws_subnet" "private" {
 }
 
 resource "aws_eip" "nat_gw" {
-  vpc = true
+  domain = "vpc"
 
 }
 
