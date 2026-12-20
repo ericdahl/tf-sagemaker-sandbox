@@ -14,14 +14,14 @@ resource "aws_sagemaker_domain" "default" {
   domain_name = "tf-sagemaker-sandbox"
   auth_mode   = "IAM"
 
-  subnet_ids  =  [for s in aws_subnet.private : s.id]
+  subnet_ids = [for s in aws_subnet.private : s.id]
 
-  vpc_id      = aws_vpc.client.id
+  vpc_id = aws_vpc.client.id
 
   app_network_access_type = "VpcOnly"
 
   default_user_settings {
-    execution_role = aws_iam_role.sagemaker.arn
+    execution_role  = aws_iam_role.sagemaker.arn
     security_groups = [aws_security_group.sagemaker_domain.id]
   }
 }
@@ -35,7 +35,7 @@ resource "aws_sagemaker_domain" "default" {
 
 resource "aws_security_group" "sagemaker_domain" {
   vpc_id = aws_vpc.client.id
-  name = "tf-sagemaker-sandbox"
+  name   = "tf-sagemaker-sandbox"
 }
 
 resource "aws_security_group_rule" "sagemaker_domain_egress_all" {
@@ -75,7 +75,7 @@ data "aws_iam_policy_document" "sagemaker_assume" {
 #}
 
 resource "aws_iam_role_policy_attachment" "sagemaker_execution_role" {
-  role       = aws_iam_role.sagemaker.id
-#  policy_arn = aws_iam_policy.sagemaker_execution_role.arn
+  role = aws_iam_role.sagemaker.id
+  #  policy_arn = aws_iam_policy.sagemaker_execution_role.arn
   policy_arn = "arn:aws:iam::aws:policy/AmazonSageMakerFullAccess"
 }
